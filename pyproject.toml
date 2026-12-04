@@ -1,0 +1,70 @@
+[project]
+name = "business-predictive-framework"
+version = "0.1.0"
+description = "A modular Python framework for business data analysis, machine learning, model evaluation, and decision support."
+readme = "README.md"
+authors = [
+    { name = "Ary1603", email = "ary_0301@live.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+business-predictive-framework = "business_predictive_framework:main"
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "B",
+    "UP",
+    "N",
+    "SIM",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+warn_return_any = true
+show_error_codes = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-ra --strict-markers --strict-config"
+
+[tool.coverage.run]
+source = ["business_predictive_framework"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+
