@@ -526,3 +526,48 @@ These decisions will be addressed during the corresponding architecture and impl
 | Next phase              | Framework Architecture Design             |
 
 This document establishes the initial implementation scope and acceptance criteria for the Business Predictive Framework MVP.
+
+## MVP Architecture Simplification
+
+Following ADR-0016, the MVP will adopt a Minimum Viable Architecture focused on delivering functional predictive capabilities with reduced implementation complexity.
+
+### Retained Requirements
+
+- Modular and reusable Python architecture.
+- Dataset ingestion and integration.
+- Data preprocessing and validation.
+- Exploratory data analysis and visualization.
+- Temporal feature engineering.
+- Supervised predictive modeling.
+- Baseline model comparison.
+- Robust temporal evaluation.
+- Data leakage prevention.
+- Simulated organizational decision support.
+- Result export and reproducibility.
+- Automated testing.
+- Dataset independence.
+
+### Deferred Architectural Components
+
+- Dedicated core package.
+- Custom exception hierarchy.
+- Centralized logging infrastructure.
+- Dynamic component registries.
+- Complex dependency injection mechanisms.
+- Dedicated model repositories.
+- Abstract artifact storage infrastructure.
+- Unnecessary service layers and factories.
+
+### Implementation Approach
+
+Components will be implemented incrementally according to demonstrated functional requirements.
+
+Object-oriented programming, SOLID principles, and design patterns will be applied where they provide concrete benefits.
+
+The framework will prioritize working software, predictive reliability, maintainability, and academic requirements over speculative extensibility.
+
+### Architecture Precedence
+
+ADR-0016 takes precedence over conflicting implementation details in previous architecture documents.
+
+This simplification does not reduce the functional requirements or predictive evaluation standards established for the MVP.
