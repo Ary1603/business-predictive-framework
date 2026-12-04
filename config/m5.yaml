@@ -1,0 +1,80 @@
+schema_version: "1.0"
+
+project:
+  name: business-predictive-framework
+  experiment: m5-demand-forecasting
+
+dataset:
+  adapter: m5
+
+  sources:
+    sales: data/raw/m5-forecasting-accuracy/sales_train_evaluation.csv
+    calendar: data/raw/m5-forecasting-accuracy/calendar.csv
+    prices: data/raw/m5-forecasting-accuracy/sell_prices.csv
+
+  filters:
+    stores: [CA_1]
+    categories: [FOODS]
+    max_products: 50
+
+  schema:
+    timestamp: date
+    target: units_sold
+    series_identifiers: [item_id, store_id]
+    frequency: D
+
+preprocessing:
+  duplicate_policy: error
+  negative_target_policy: error
+  missing_target_policy: error
+
+exploration:
+  enabled: true
+  scope: initial_training
+
+features:
+  lags: [1, 7, 14, 28]
+  rolling_windows: [7, 14, 28]
+  rolling_statistics: [mean, std]
+  calendar_features:
+    - day_of_week
+    - month
+    - is_weekend
+
+models:
+  naive:
+    enabled: true
+
+  seasonal_naive:
+    enabled: true
+    season_length: 7
+
+  random_forest:
+    enabled: true
+    n_estimators: 100
+    max_depth: 12
+    min_samples_leaf: 5
+
+evaluation:
+  backtesting_windows: 3
+  horizon: 28
+  step: 28
+  final_test_horizon: 28
+  metrics: [mae, rmse, wape, forecast_bias]
+  primary_metric: mae
+  baseline: seasonal_naive
+
+forecast:
+  horizon: 28
+
+decision:
+  enabled: true
+  strategy: inventory_replenishment
+  simulation: true
+  coverage_days: 28
+  inventory_position: 50
+  safety_stock: 10
+
+execution:
+  random_seed: 42
+  output_directory: artifacts/runs
