@@ -112,12 +112,10 @@ Provide a consistent abstraction for loading tabular data from external resource
 
 ```python
 class DataReader(Protocol):
-
     def read(
         self,
         source: DataSource,
-    ) -> pd.DataFrame:
-        ...
+    ) -> pd.DataFrame: ...
 ```
 
 ### Preconditions
@@ -154,9 +152,7 @@ Convert dataset-specific structures into standardized framework representations.
 
 ```python
 class DataAdapter(Protocol):
-
-    def load(self) -> IngestionResult:
-        ...
+    def load(self) -> IngestionResult: ...
 ```
 
 ### Behavioral Requirements
@@ -189,12 +185,10 @@ Evaluate dataset integrity against defined validation rules.
 
 ```python
 class DataValidator(Protocol):
-
     def validate(
         self,
         dataset: Dataset,
-    ) -> DataQualityResult:
-        ...
+    ) -> DataQualityResult: ...
 ```
 
 ### Behavioral Requirements
@@ -224,12 +218,10 @@ Represent a configurable data transformation operation.
 
 ```python
 class DataTransformer(Protocol):
-
     def transform(
         self,
         dataset: Dataset,
-    ) -> Dataset:
-        ...
+    ) -> Dataset: ...
 ```
 
 ### Behavioral Requirements
@@ -260,12 +252,10 @@ Represent transformations that learn parameters from eligible training observati
 
 ```python
 class FittableTransformer(DataTransformer, Protocol):
-
     def fit(
         self,
         dataset: Dataset,
-    ) -> None:
-        ...
+    ) -> None: ...
 ```
 
 ### Behavioral Requirements
@@ -298,12 +288,10 @@ Generate descriptive analytical findings from eligible datasets.
 
 ```python
 class ExploratoryAnalyzer(Protocol):
-
     def analyze(
         self,
         dataset: Dataset,
-    ) -> ExplorationResult:
-        ...
+    ) -> ExplorationResult: ...
 ```
 
 ### Behavioral Requirements
@@ -333,13 +321,11 @@ Generate predictive features within explicit information availability boundaries
 
 ```python
 class FeatureGenerator(Protocol):
-
     def generate(
         self,
         dataset: Dataset,
         context: FeatureContext,
-    ) -> FeatureDataset:
-        ...
+    ) -> FeatureDataset: ...
 ```
 
 ### Behavioral Requirements
@@ -372,18 +358,15 @@ Represent interchangeable forecasting model implementations.
 
 ```python
 class ForecastingModel(Protocol):
-
     def fit(
         self,
         dataset: FeatureDataset,
-    ) -> None:
-        ...
+    ) -> None: ...
 
     def predict(
         self,
         request: ForecastRequest,
-    ) -> ForecastResult:
-        ...
+    ) -> ForecastResult: ...
 ```
 
 ### Behavioral Requirements
@@ -434,9 +417,7 @@ Construct independent forecasting model instances.
 
 ```python
 class ModelFactory(Protocol):
-
-    def create(self) -> ForecastingModel:
-        ...
+    def create(self) -> ForecastingModel: ...
 ```
 
 ### Behavioral Requirements
@@ -466,20 +447,16 @@ Represent a predictive performance measurement strategy.
 
 ```python
 class EvaluationMetric(Protocol):
+    @property
+    def name(self) -> str: ...
 
     @property
-    def name(self) -> str:
-        ...
-
-    @property
-    def direction(self) -> OptimizationDirection:
-        ...
+    def direction(self) -> OptimizationDirection: ...
 
     def calculate(
         self,
         observations: EvaluationObservations,
-    ) -> MetricResult:
-        ...
+    ) -> MetricResult: ...
 ```
 
 ### Behavioral Requirements
@@ -514,12 +491,10 @@ Generate chronological training and validation windows.
 
 ```python
 class TemporalSplitter(Protocol):
-
     def split(
         self,
         dataset: Dataset,
-    ) -> Sequence[EvaluationWindow]:
-        ...
+    ) -> Sequence[EvaluationWindow]: ...
 ```
 
 ### Behavioral Requirements
@@ -550,13 +525,11 @@ Evaluate forecasting models through temporally valid experiments.
 
 ```python
 class ModelEvaluator(Protocol):
-
     def evaluate(
         self,
         model_factory: ModelFactory,
         dataset: Dataset,
-    ) -> EvaluationResult:
-        ...
+    ) -> EvaluationResult: ...
 ```
 
 ### Behavioral Requirements
@@ -587,12 +560,10 @@ Compare evaluated models and select an appropriate candidate according to docume
 
 ```python
 class ModelSelectionStrategy(Protocol):
-
     def select(
         self,
         results: Sequence[EvaluationResult],
-    ) -> ModelComparisonResult:
-        ...
+    ) -> ModelComparisonResult: ...
 ```
 
 ### Behavioral Requirements
@@ -624,13 +595,11 @@ Convert predictive results into business recommendations.
 
 ```python
 class DecisionStrategy(Protocol):
-
     def evaluate(
         self,
         forecast: ForecastResult,
         context: DecisionContext,
-    ) -> DecisionResult:
-        ...
+    ) -> DecisionResult: ...
 ```
 
 ### Behavioral Requirements
@@ -663,12 +632,10 @@ Generate understandable representations of analytical and predictive results.
 
 ```python
 class ReportGenerator(Protocol):
-
     def generate(
         self,
         context: ReportContext,
-    ) -> ReportResult:
-        ...
+    ) -> ReportResult: ...
 ```
 
 ### Behavioral Requirements
@@ -699,12 +666,10 @@ Load external configuration representations.
 
 ```python
 class ConfigurationLoader(Protocol):
-
     def load(
         self,
         source: Path,
-    ) -> Mapping[str, object]:
-        ...
+    ) -> Mapping[str, object]: ...
 ```
 
 ### Behavioral Requirements
@@ -734,12 +699,10 @@ Persist framework execution artifacts through an explicit storage boundary.
 
 ```python
 class ArtifactStore(Protocol):
-
     def save(
         self,
         artifact: ArtifactPayload,
-    ) -> ArtifactReference:
-        ...
+    ) -> ArtifactReference: ...
 ```
 
 ### Behavioral Requirements
@@ -770,18 +733,15 @@ Persist and restore supported trained forecasting models.
 
 ```python
 class ModelRepository(Protocol):
-
     def save(
         self,
         model: ForecastingModel,
-    ) -> ArtifactReference:
-        ...
+    ) -> ArtifactReference: ...
 
     def load(
         self,
         reference: ArtifactReference,
-    ) -> ForecastingModel:
-        ...
+    ) -> ForecastingModel: ...
 ```
 
 ### Behavioral Requirements
